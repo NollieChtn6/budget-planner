@@ -12,13 +12,25 @@ import {
 } from "./close-month";
 
 describe("computeLeftover (R24)", () => {
-  it("E16: -60€, +20€, 0€ sums to a -40€ leftover", () => {
-    const leftover = computeLeftover([moneyFromEuros(-60), moneyFromEuros(20), moneyFromEuros(0)]);
+  it("E16: 1040€ spent on envelopes against a 1000€ disposable income is a -40€ leftover", () => {
+    const leftover = computeLeftover(moneyFromEuros(1000), [
+      moneyFromEuros(187.5),
+      moneyFromEuros(112.5),
+      moneyFromEuros(740),
+    ]);
     expect(moneyToEuros(leftover)).toBe(-40);
   });
 
-  it("is 0 with no envelopes", () => {
-    expect(moneyToEuros(computeLeftover([]))).toBe(0);
+  it("E23: an envelope over its budget leaves a positive leftover while the disposable income covers it", () => {
+    const leftover = computeLeftover(moneyFromEuros(1000), [
+      moneyFromEuros(187.5),
+      moneyFromEuros(112.5),
+    ]);
+    expect(moneyToEuros(leftover)).toBe(700);
+  });
+
+  it("is the disposable income with no envelope expense", () => {
+    expect(moneyToEuros(computeLeftover(moneyFromEuros(1000), []))).toBe(1000);
   });
 });
 

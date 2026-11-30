@@ -1,11 +1,15 @@
 import type { CalendarDate } from "../calendar-date";
-import { type Money, moneyFromCents, moneyToCents, sumMoney } from "../money";
+import { type Money, moneyFromCents, moneyToCents, subtractMoney, sumMoney } from "../money";
 import type { Contribution } from "../operations/contribution";
 import type { BudgetMonthStatus } from "./open-month";
 
-/** R24: the leftover sums every variable envelope's remainder, negative included. */
-export function computeLeftover(envelopeRemainders: Money[]): Money {
-  return sumMoney(envelopeRemainders);
+/**
+ * R24: what the disposable income (R9) still covers once the month's envelope
+ * expenses are out, negative included. An envelope over its budget only
+ * lowers it by what it really spent, whatever the other envelopes left.
+ */
+export function computeLeftover(disposableIncome: Money, envelopeSpentAmounts: Money[]): Money {
+  return subtractMoney(disposableIncome, sumMoney(envelopeSpentAmounts));
 }
 
 /** R30: a negative leftover counts as financed by savings this month; 0 otherwise. */

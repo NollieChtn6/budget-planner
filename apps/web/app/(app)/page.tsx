@@ -261,8 +261,17 @@ export default async function HomePage() {
     remaining: moneyToEuros(envelopeConsumption.get(entry.envelopeId)?.remaining ?? entry.budget),
   }));
   const leftover = computeLeftover(
-    budgetMonth.envelopeBudgets.map(
-      (entry) => envelopeConsumption.get(entry.envelopeId)?.remaining ?? entry.budget,
+    disposableIncome,
+    Array.from(envelopeConsumption.values()).map((entry) => entry.spent),
+  );
+  // What the leftover holds beyond the envelopes' own remainders: the disposable income no
+  // budget claims (negative when the budgets exceed it).
+  const outsideEnvelopes = subtractMoney(
+    leftover,
+    sumMoney(
+      budgetMonth.envelopeBudgets.map(
+        (entry) => envelopeConsumption.get(entry.envelopeId)?.remaining ?? entry.budget,
+      ),
     ),
   );
   const savingsFunded = computeSavingsFundedAmount(leftover);
@@ -788,6 +797,7 @@ export default async function HomePage() {
           <CloseMonthTeaser
             monthLabel={formatMonthLabel(activeMonth)}
             envelopeRemainders={envelopeRemainders}
+            outsideEnvelopes={moneyToEuros(outsideEnvelopes)}
             leftover={moneyToEuros(leftover)}
             allocatable={moneyToEuros(allocatable)}
             previousAllocations={previousAllocationsDisplay}

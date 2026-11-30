@@ -17,6 +17,7 @@ import { CloseMonthForm } from "./close-month-form";
 export function CloseMonthTeaser({
   monthLabel,
   envelopeRemainders,
+  outsideEnvelopes,
   leftover,
   allocatable,
   previousAllocations,
@@ -26,6 +27,7 @@ export function CloseMonthTeaser({
 }: {
   monthLabel: string;
   envelopeRemainders: { label: string; remaining: number }[];
+  outsideEnvelopes: number;
   leftover: number;
   allocatable: number;
   previousAllocations: { label: string; amount: number }[];
@@ -41,7 +43,7 @@ export function CloseMonthTeaser({
       <div>
         <p className="font-medium">Fin du mois ?</p>
         <p className="text-sm text-muted-foreground">
-          Répartis le reliquat de tes enveloppes et verrouille {monthLabel}.
+          Répartis ton reliquat et verrouille {monthLabel}.
         </p>
       </div>
       <Dialog>
@@ -59,6 +61,7 @@ export function CloseMonthTeaser({
           </DialogHeader>
           <CloseMonthForm
             envelopeRemainders={envelopeRemainders}
+            outsideEnvelopes={outsideEnvelopes}
             leftover={leftover}
             allocatable={allocatable}
             previousAllocations={previousAllocations}

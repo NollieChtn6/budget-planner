@@ -21,6 +21,7 @@ import {
   summarizeConvertedUrges,
 } from "@budget/domain";
 import type { PrismaClient } from "@prisma/client";
+import { computeStoredDisposableIncome } from "@/lib/disposable-income";
 
 export type EnvelopeSummary = SnapshotEnvelopeBudget & {
   spent: Money;
@@ -73,7 +74,11 @@ export async function computeMonthSummary(
     };
   });
 
-  const leftover = computeLeftover(envelopes.map((entry) => entry.remaining));
+  const disposableIncome = await computeStoredDisposableIncome(prisma, userId, budgetMonth);
+  const leftover = computeLeftover(
+    disposableIncome,
+    envelopes.map((entry) => entry.spent),
+  );
   const savingsDraw = computeSavingsFundedAmount(leftover);
 
   const scheduledSavingTotal = sumMoney(

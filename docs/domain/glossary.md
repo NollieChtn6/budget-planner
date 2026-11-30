@@ -53,7 +53,7 @@ Langage commun du projet. L'interface parle français, le code utilise les noms 
 | Marge prévisionnelle | `forecastMargin` | Valeur dérivée | Indicateur de faisabilité des objectifs du mois. |
 | Taux de consommation | `usageRate` | Valeur dérivée | Part du budget d'une enveloppe déjà dépensée. |
 | Niveau d'alerte | `AlertLevel` | Énumération | Palier coloré dérivé du taux de consommation : `ok`, `watch`, `caution`, `warning`, `critical`, `exceeded`. |
-| Reliquat | `leftover` | Valeur dérivée | Restant d'une enveloppe variable à la clôture. |
+| Reliquat | `leftover` | Valeur dérivée | Reste à vivre moins les dépenses des enveloppes variables, à la clôture. |
 | Report | `carriedOver` | Valeur dérivée | Part du reliquat du mois précédent, répartie sans destination à la clôture, qui s'ajoute au revenu disponible du mois (reste à vivre, base de répartition, marge), sans modifier `BudgetMonth.income`. |
 | Bonus d'enveloppe | `envelopeBonus` | Valeur dérivée | Part du reliquat du mois précédent, répartie à la clôture vers une enveloppe variable, qui s'ajoute au budget de cette enveloppe pour ce seul mois, affichée séparément du budget normal. |
 
@@ -97,7 +97,7 @@ Langage commun du projet. L'interface parle français, le code utilise les noms 
 | Envie convertie | `SavingsTransfer.kind = convertedUrge` | Valeur d'énumération | Transfert vers l'épargne qui correspond à un achat auquel l'utilisatrice a renoncé : même montant, libellé obligatoire (ce à quoi elle renonce). Valorisé sur le dashboard et dans l'historique (R38). Ne pas dire « renoncement d'achat », « refus d'achat » ni « dépense évitée ». |
 | Total des envies converties | `convertedUrgesTotal` | Valeur dérivée | Σ des envies converties d'un mois (inclus dans `savingsTransfersTotal`). |
 | Nombre d'envies converties | `convertedUrgesCount` | Valeur dérivée | Nombre d'envies converties d'un mois. |
-| Financé par l'épargne | `Expense.savingsDraw` / `savingsDraw` | Attribut / Valeur dérivée | Part d'une dépense sur provision qui excède son solde (attribut de la dépense), ou reliquat négatif d'un mois à sa clôture (valeur dérivée du mois). |
+| Financé par l'épargne | `Expense.savingsDraw` / `savingsDraw` | Attribut / Valeur dérivée | Part d'une dépense sur provision qui excède son solde (attribut de la dépense), ou manque d'un mois à sa clôture quand le reliquat est négatif (valeur dérivée du mois). |
 | Répartition du reliquat | `LeftoverAllocation` | Entité | Affectation du reliquat, à la clôture, vers l'épargne, une provision, une enveloppe variable (bonus, voir Bonus d'enveloppe) ou sans destination (report, voir Report). |
 | Archiver | `archive()` | Action | Fixe la date d'archivage (`archivedFrom`) d'un poste fixe, d'une enveloppe variable ou d'une provision, sans effacer son historique (R8). |
 | Désarchiver | `unarchive()` | Action | Annule l'archivage d'un élément tant que sa date d'archivage (`archivedFrom`) n'a pas encore pris effet (R8). |

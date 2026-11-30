@@ -11,6 +11,7 @@ import { useFeedbackActionState } from "@/lib/use-feedback-action-state";
 
 export function CloseMonthForm({
   envelopeRemainders,
+  outsideEnvelopes,
   leftover,
   allocatable,
   previousAllocations,
@@ -19,6 +20,8 @@ export function CloseMonthForm({
   nextMonthIsOpen,
 }: {
   envelopeRemainders: { label: string; remaining: number }[];
+  /** The disposable income no envelope budget claims, negative when budgets exceed it. */
+  outsideEnvelopes: number;
   leftover: number;
   /** What's left to decide on this time: the leftover minus whatever was already allocated at a previous closing (R29). */
   allocatable: number;
@@ -87,6 +90,12 @@ export function CloseMonthForm({
             </span>
           </li>
         ))}
+        <li className="flex justify-between">
+          <span>Reste à vivre hors enveloppes</span>
+          <span className={outsideEnvelopes < 0 ? "text-destructive" : ""}>
+            {euros(outsideEnvelopes)}
+          </span>
+        </li>
         <li className="flex justify-between border-t pt-1 font-medium">
           <span>Reliquat total</span>
           <span className={leftover < 0 ? "text-destructive" : ""}>{euros(leftover)}</span>

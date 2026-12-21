@@ -406,6 +406,7 @@ export default async function HomePage() {
             categories={activeCategories.map((category) => ({
               id: category.id,
               label: category.label,
+              defaultEnvelopeId: category.defaultEnvelopeId,
             }))}
             minDate={formatCalendarDate(firstDayOfMonth(activeMonth))}
             maxDate={formatCalendarDate(lastDayOfMonth(activeMonth))}

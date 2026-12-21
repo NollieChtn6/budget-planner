@@ -54,7 +54,11 @@ export default async function ProvisionsPage() {
   ]);
   const activeCategories = categories
     .filter((category) => !category.archived)
-    .map((category) => ({ id: category.id, label: category.label }));
+    .map((category) => ({
+      id: category.id,
+      label: category.label,
+      defaultEnvelopeId: category.defaultEnvelopeId,
+    }));
 
   const ledgers = new Map<string, { balance: Money; paidThisMonth: Money }>();
   for (const provision of provisions) {

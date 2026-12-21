@@ -77,7 +77,7 @@ export function AddOperationDialogs({
   expenseOptions: ExpenseLinkOption[];
   envelopes: { id: string; label: string }[];
   provisions: { id: string; label: string }[];
-  categories: { id: string; label: string }[];
+  categories: { id: string; label: string; defaultEnvelopeId?: string }[];
   minDate: string;
   maxDate: string;
   knownPlaces: string[];

@@ -257,7 +257,11 @@ export default async function OperationsPage({
   }));
   const activeCategories = categories
     .filter((category) => !category.archived)
-    .map((category) => ({ id: category.id, label: category.label }));
+    .map((category) => ({
+      id: category.id,
+      label: category.label,
+      defaultEnvelopeId: category.defaultEnvelopeId,
+    }));
   const expenseOptions = toExpenseLinkOptions(recentExpenses);
   const categoryOf = (id: string) => {
     const category = categoriesById.get(id);
@@ -291,6 +295,7 @@ export default async function OperationsPage({
             categories={categories.map((category) => ({
               id: category.id,
               label: category.label,
+              defaultEnvelopeId: category.defaultEnvelopeId,
             }))}
             minDate={minDate}
             maxDate={maxDate}

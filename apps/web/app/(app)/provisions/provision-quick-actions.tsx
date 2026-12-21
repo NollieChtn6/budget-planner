@@ -27,7 +27,7 @@ export function ProvisionQuickActions({
   provisionLabel: string;
   minDate: string;
   maxDate: string;
-  categories: { id: string; label: string }[];
+  categories: { id: string; label: string; defaultEnvelopeId?: string }[];
   knownPlaces: string[];
   lastUsedCategoryId: string | null;
 }) {

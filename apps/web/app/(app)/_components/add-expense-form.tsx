@@ -32,7 +32,7 @@ export function AddExpenseForm({
 }: {
   envelopes: { id: string; label: string }[];
   provisions: { id: string; label: string }[];
-  categories: { id: string; label: string }[];
+  categories: { id: string; label: string; defaultEnvelopeId?: string }[];
   minDate: string;
   maxDate: string;
   defaultDate: string;
@@ -57,15 +57,33 @@ export function AddExpenseForm({
       onSuccess?.();
     }
   }, [state.status, state.provisionExhausted, onSuccess]);
-  const defaultTarget =
-    presetTarget ??
-    (envelopes.length > 0 ? `envelope:${envelopes[0]?.id}` : `provision:${provisions[0]?.id}`);
   // Derived data (docs/domain/model.md): defaults to the last category actually
   // used, falling back to the first one if it's since been archived.
-  const defaultCategoryId =
+  const initialCategoryId =
     (lastUsedCategoryId && categories.some((c) => c.id === lastUsedCategoryId)
       ? lastUsedCategoryId
       : categories[0]?.id) ?? undefined;
+  const envelopeTargetFor = (categoryId: string | undefined) => {
+    const defaultEnvelopeId = categories.find((c) => c.id === categoryId)?.defaultEnvelopeId;
+    return defaultEnvelopeId && envelopes.some((e) => e.id === defaultEnvelopeId)
+      ? `envelope:${defaultEnvelopeId}`
+      : undefined;
+  };
+  const fallbackTarget =
+    envelopes.length > 0 ? `envelope:${envelopes[0]?.id}` : `provision:${provisions[0]?.id}`;
+  const [categoryId, setCategoryId] = useState(initialCategoryId);
+  const [target, setTarget] = useState(
+    presetTarget ?? envelopeTargetFor(initialCategoryId) ?? fallbackTarget,
+  );
+
+  // Picking a category proposes its default envelope; a category without one leaves
+  // the current target untouched.
+  const selectCategory = (value: string | null) => {
+    if (!value) return;
+    setCategoryId(value);
+    const proposed = envelopeTargetFor(value);
+    if (proposed) setTarget(proposed);
+  };
 
   if (state.provisionExhausted && !exhaustionResolved) {
     return (
@@ -110,7 +128,7 @@ export function AddExpenseForm({
         </Field>
         <Field>
           <FieldLabel htmlFor="categoryId">Catégorie</FieldLabel>
-          <Select name="categoryId" defaultValue={defaultCategoryId}>
+          <Select name="categoryId" value={categoryId} onValueChange={selectCategory}>
             <SelectTrigger id="categoryId">
               <SelectValue placeholder="Catégorie" />
             </SelectTrigger>
@@ -125,7 +143,7 @@ export function AddExpenseForm({
         </Field>
         <Field>
           <FieldLabel htmlFor="target">Imputer à</FieldLabel>
-          <Select name="target" defaultValue={defaultTarget}>
+          <Select name="target" value={target} onValueChange={(value) => value && setTarget(value)}>
             <SelectTrigger id="target">
               <SelectValue placeholder="Imputer à" />
             </SelectTrigger>
